@@ -539,6 +539,7 @@ export async function runCronIsolatedAgentTurn(params: {
         if (!deliveryBestEffort) {
           return withRunSession({ status: "error", summary, outputText, error: String(err) });
         }
+        logWarn(`[cron:${params.job.id}] delivery best-effort failed: ${String(err)}`);
       }
     } else if (synthesizedText) {
       const announceSessionKey = resolveAgentMainSessionKey({

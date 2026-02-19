@@ -125,7 +125,7 @@ export function isRecoverableTelegramNetworkError(
   const allowMessageMatch =
     typeof options.allowMessageMatch === "boolean"
       ? options.allowMessageMatch
-      : options.context !== "send";
+      : true;
 
   for (const candidate of collectErrorCandidates(err)) {
     const code = normalizeCode(getErrorCode(candidate));
